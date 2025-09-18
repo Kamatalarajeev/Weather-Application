@@ -1,0 +1,180 @@
+body {
+    background: url(./backgroud-image.png) no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    font-family: "Comfortaa", sans-serif;
+    color: white;
+}
+
+.nav-bar {
+    height: 10vh;
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inputfield {
+    outline: none;
+}
+
+.searhbarparentDiv {
+    width: 50%;
+    height: fit-content;
+    position: relative;
+}
+
+.inputfield {
+    width: 100%;
+    border-radius: 25px;
+    padding: 10px;
+}
+
+.searchicon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: grey;
+}
+
+.searchicon:hover {
+    cursor: pointer;
+}
+
+.maincontentparentdiv {
+    height: 90vh;
+    flex-direction: row;
+}
+
+.leftdiv {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.leftchild {
+    background: rgba(212, 212, 212, 0.4);
+    width: 85%;
+    height: 40vh;
+    margin: auto;
+    border-radius: 10px;
+    backdrop-filter: blur(15px);
+}
+
+.currenttempdiv h6 {
+    font-size: large;
+}
+
+#cityname {
+    font-size: xx-large;
+}
+
+#cityTemp {
+    font-size: x-large;
+}
+
+.rightdiv {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px
+}
+
+.rightrow {
+    width: 100%;
+    height: 27vh;
+
+}
+
+.extrametric {
+    background: rgba(212, 212, 212, 0.4);
+    padding: 5% 2%;
+    width: fit-content;
+    border-radius: 15px;
+    align-items: center;
+    backdrop-filter: blur(15px);
+
+}
+
+#comingfivedays {
+    font-size: x-large
+}
+
+.rowTwoDiv {
+    background: rgba(212, 212, 212, 0.4);
+    backdrop-filter: blur(15px);
+    width: 45%;
+    height: 85%;
+    border-radius: 15px;
+}
+
+.todayTemp {
+    background: rgba(212, 212, 212, 0.4);
+    width: fit-content;
+    padding: 15px;
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+
+
+@media only screen and (max-width: 767px){
+    .rightdiv {
+        width: 100%;
+    }
+    .leftdiv {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap:15px;
+        margin-top: 15px;
+    }
+    .maincontentparentdiv {
+    height: 90vh;
+    flex-direction: column;
+   }
+    .nav-bar {
+        width: 100%;
+    }
+    .searhbarparentDiv {
+    width: 85%;
+    height: fit-content;
+    position: relative;
+   }
+   .rowOne{
+    flex-wrap: wrap;
+    width: 85%;
+    margin: auto;
+   }
+   .rowTwo{
+    gap:10px; 
+    height: 30vh;
+   }
+   .rowTwoDiv {
+    background: rgba(212, 212, 212, 0.4);
+    backdrop-filter: blur(15px);
+    width: 85%;
+    height: 85%;
+    border-radius: 15px;
+   }
+   rowThree{
+    width: 85%;
+    margin: auto;
+   }
+   .toadayTempParentDiv{
+    width:85%;
+    flex-wrap:wrap;
+    margin:auto;
+    gap:15px;
+   }
+
+}

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Live Weather</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Load the font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="nav-bar">
+        <div class="border border-1 border-white searhbarparentDiv">
+            <input type="text" class="inputfield" placeholder="Search City">
+            <img src="./search.png" alt="" width="35px" class="searchicon" onClick="fetchData()">
+        </div>
+
+    </div>
+    <div class="maincontentparentdiv d-flex">
+        <div class="leftdiv">
+            <div class="currenttempdiv leftchild p-3 d-flex flex-column gap-2">
+                <h6 class="m-0" id="cityname">City Name</h6>
+                <h5 class="m-0"><span id="cityTemp">0</span> &deg;C</h5>
+                <h6 class="m-0" id="SkyDec">Sky Description</h6>
+                <hr class line>
+                <div class="d-flex gap-2">
+                    <i class="material-icons">calendar_today</i>
+                    <h6 class="m-0" id="date">Date</h6>
+                </div>
+                <div class="d-flex gap-2">
+                    <i class="material-icons">access_time</i>
+                    <h6 class="m-0" id="time">Time</h6>
+                </div>
+            </div>
+
+            <div class="nextfivedays leftchild p-3 d-flex flex-column gap-2">
+                <h6 class="m-0" id="comingfivedays">Coming 5 Days</h6>
+                <div class="d-flex flex-column gap-1">
+                    <div class="forecastRow d-flex align-items-center justify-content-between">
+                        <div class="d-flex gap-1 align-items-center">
+                            <i class="material-icons">cloud</i>
+                            <h6>7 &deg;C</h6>
+                        </div>
+                        <h6 class="m-0">Saturday</h6>
+                        <h6 class="m-0">10-18-2025</h6>
+                    </div>
+                    <div class="forecastRow d-flex align-items-center justify-content-between">
+                        <div class="d-flex gap-1 align-items-center">
+                            <i class="material-icons">cloud</i>
+                            <h6>7 &deg;C</h6>
+                        </div>
+                        <h6 class="m-0">Saturday</h6>
+                        <h6 class="m-0">10-18-2025</h6>
+                    </div>
+                    <div class="forecastRow d-flex align-items-center justify-content-between">
+                        <div class="d-flex gap-1 align-items-center">
+                            <i class="material-icons">cloud</i>
+                            <h6>7 &deg;C</h6>
+                        </div>
+                        <h6 class="m-0">Saturday</h6>
+                        <h6 class="m-0">10-18-2025</h6>
+                    </div>
+                    <div class="forecastRow d-flex align-items-center justify-content-between">
+                        <div class="d-flex gap-1 align-items-center">
+                            <i class="material-icons">cloud</i>
+                            <h6>7 &deg;C</h6>
+                        </div>
+                        <h6 class="m-0">Saturday</h6>
+                        <h6 class="m-0">10-18-2025</h6>
+                    </div>
+                    <div class="forecastRow d-flex align-items-center justify-content-between">
+                        <div class="d-flex gap-1 align-items-center">
+                            <i class="material-icons">cloud</i>
+                            <h6>7 &deg;C</h6>
+                        </div>
+                        <h6 class="m-0">Saturday</h6>
+                        <h6 class="m-0">10-18-2025</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="rightdiv">
+            <div class="rightrow rowOne d-flex gap-2 justify-content-between align-items-center">
+                <div class="extrametric d-flex gap-3">
+                    <i class="material-icons">air</i>
+                    <h6>Metric Name</h6>
+                    <h6>Metric Value</h6>
+                </div>
+                <div class="extrametric d-flex gap-3">
+                    <i class="material-icons">air</i>
+                    <h6>Metric Name</h6>
+                    <h6>Metric Value</h6>
+                </div>
+                <div class="extrametric d-flex gap-3">
+                    <i class="material-icons">air</i>
+                    <h6>Metric Name</h6>
+                    <h6>Metric Value</h6>
+                </div>
+                <div class="extrametric d-flex gap-3">
+                    <i class="material-icons">air</i>
+                    <h6>Metric Name</h6>
+                    <h6>Metric Value</h6>
+                </div>
+
+            </div>
+
+            <div class="rightrow rowTwo d-flex justify-content-between align-items-center">
+                <div class="AQI rowTwoDiv p-3 d-flex flex-column gap-2">
+                    <h5>Air Quality Index (AQI)</h5>
+                    <div class="d-flex align-items-center gap-3">
+                        <i class="material-icons">air</i>
+                        <div class="text-center">
+                            <div>
+                                <h6 id="co">AQI Metric</h6>
+                                <h6 id="coValue">0</h6>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div>
+                                <h6 id="so2">AQI Metric</h6>
+                                <h6 id="so2Value">0</h6>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div>
+                                <h6 id="o3">AQI Metric</h6>
+                                <h6 id="o3Value">0</h6>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div>
+                                <h6 id="no2">AQI Metric</h6>
+                                <h6 id="no2Value">0</h6>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="sunrise rowTwoDiv p-3 gap-2">
+                    <h5 class="m-0">Sunrise & Sunset</h5>
+                    <div class="d-flex justify-content-between">
+                        <div class="sunrisediv d-flex gap-2 align-items-center ">
+                            <i class="material-icons">wb_sunny</i>
+                            <div class="d-flex flex-column gap-1">
+                                <h6 class="m-0">Sunrise</h6>
+                                <h6 class="m-0" id="sunriseTime">6:00 AM</h6>
+                            </div>
+                        </div>
+                        <div class="sunsetdiv d-flex gap-2 align-items-center">
+                            <i class="material-icons">nights_stay</i>
+                            <div class="d-flex flex-column gap-2">
+                                <h6 class="m-0">Sunset</h6>
+                                <h6 class="m-0" id="sunsetTime">6:00 PM</h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rightrow rowThree d-flex flex-column gap-2">
+                <h5 class="m-0">Today</h5>
+                <div class="d-flex justify-content-between toadayTempParentDiv">
+                    <div class="todayTemp">
+                        <h6 class="m-0">9:00AM</h6>
+                        <i class="material-icons">cloud</i>
+                        <h5>7 &deg;C</h5>
+                    </div>
+                    <div class="todayTemp">
+                        <h6 class="m-0">9:00AM</h6>
+                        <i class="material-icons">cloud</i>
+                        <h5>7 &deg;C</h5>
+                    </div>
+                    <div class="todayTemp">
+                        <h6 class="m-0">9:00AM</h6>
+                        <i class="material-icons">cloud</i>
+                        <h5>7 &deg;C</h5>
+                    </div>
+                    <div class="todayTemp">
+                        <h6 class="m-0">9:00AM</h6>
+                        <i class="material-icons">cloud</i>
+                        <h5>7 &deg;C</h5>
+                    </div>
+                    <div class="todayTemp">
+                        <h6 class="m-0">9:00AM</h6>
+                        <i class="material-icons">cloud</i>
+                        <h5>7 &deg;C</h5>
+                    </div>
+                    <div class="todayTemp">
+                        <h6 class="m-0">9:00AM</h6>
+                        <i class="material-icons">cloud</i>
+                        <h5>7 &deg;C</h5>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script>
+        function dateFormat(timestamp) {
+            const date = new Date(timestamp * 1000);
+            console.log(date.toUTCString());
+            console.log(date.toLocaleString());
+            return date.toLocaleString();
+
+        }
+
+        async function fetchAQIData(lat, log) {
+            let fetchAQI = await fetch(`http://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${log}&appid=44a546583ff6848471e7c7c284d477ec`);
+            let formattedData = await fetchAQI.json();
+            console.log("AQI Data:", formattedData);
+            let listedData = formattedData.list[0].components;
+            console.log("Listed Data:", listedData);
+            $('#coValue')[0].innerText = listedData.co;
+            $('#so2Value')[0].innerText = listedData.so2;
+            $('#o3Value')[0].innerText = listedData.o3;
+            $('#no2Value')[0].innerText = listedData.no2;
+
+            $('#co')[0].innerText = "CO";
+            $('#so2')[0].innerText = "SO2";
+            $('#o3')[0].innerText = "O3";
+            $('#no2')[0].innerText = "NO2";
+
+
+        }
+        async function fetchData() {
+            let city = document.getElementsByClassName('inputfield')[0].value;
+            console.log("Current City:", city);
+            let requestData = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=44a546583ff6848471e7c7c284d477ec&units=metric`);
+            let formattedData = await requestData.json();
+            console.log("Formatted Data:", formattedData);
+            let responseCityName = formattedData.name;
+            let responseCityTemp = formattedData.main.temp;
+            let SkyDescription = formattedData.weather[0].description;
+            $('#cityname')[0].innerText = responseCityName;
+            $('#cityTemp')[0].innerText = responseCityTemp;
+            $('#SkyDec')[0].innerText = SkyDescription;
+
+            console.log("Response City Temp:", responseCityTemp);
+            console.log("Response City Name:", responseCityName);
+            console.log("Sky Description:", SkyDescription);
+            //update date and time
+            let properDate = dateFormat(formattedData.dt);
+            let date = properDate.split(",")[0];
+            let time = properDate.split(",")[1];
+            $('#date')[0].innerText = date;
+            $('#time')[0].innerText = time;
+
+            // coming 5 days forecast
+            $('#comingfivedays')[0].innerText = "Coming 5 Days";
+            let forecastRows = document.getElementsByClassName('forecastRow');
+            for (let i = 0; i < forecastRows.length; i++) {
+                let futureDate = new Date();
+                futureDate.setDate(futureDate.getDate() + (i + 1));
+                let options = { weekday: 'long', month: '2-digit', day: '2-digit', year: 'numeric' };
+                let futureDateString = futureDate.toLocaleDateString('en-US', options);
+                let futureDay = futureDate.toLocaleDateString('en-US', { weekday: 'long' });
+                forecastRows[i].getElementsByTagName('h6')[0].innerText = "31.2 °C"; // Placeholder temperature
+                forecastRows[i].getElementsByTagName('h6')[1].innerText = futureDay;
+                forecastRows[i].getElementsByTagName('h6')[2].innerText = futureDateString;
+            }
+
+            //update extra metrics
+            let extraMetrics = document.getElementsByClassName('extrametric');
+            let humidity = formattedData.main.humidity;
+            let pressure = formattedData.main.pressure;
+            let windSpeed = formattedData.wind.speed;
+            let feelsLike = formattedData.main.feels_like;
+            let metrics = [
+                { name: 'Humidity', value: `${humidity} %`, icon: 'water_drop' },
+                { name: 'Pressure', value: `${pressure} hPa`, icon: 'speed' },
+                { name: 'Wind Speed', value: `${windSpeed} m/s`, icon: 'air' },
+                { name: 'Feels Like', value: `${feelsLike} °C`, icon: 'thermostat' }
+            ];
+            for (let i = 0; i < extraMetrics.length; i++) {
+                extraMetrics[i].getElementsByTagName('i')[0].innerText = metrics[i].icon;
+                extraMetrics[i].getElementsByTagName('h6')[0].innerText = metrics[i].name;
+                extraMetrics[i].getElementsByTagName('h6')[1].innerText = metrics[i].value;
+            }
+            //update today temp
+            let todayTemps = document.getElementsByClassName('todayTemp');
+            let currentHour = new Date().getHours();
+            for (let i = 0; i < todayTemps.length; i++) {
+                let forecastHour = (currentHour + (i * 3)) % 24;
+                let ampm = forecastHour >= 12 ? 'PM' : 'AM';
+                let displayHour = forecastHour % 12 || 12; // Convert to 12-hour format
+                todayTemps[i].getElementsByTagName('h6')[0].innerText = `${displayHour}:00 ${ampm}`;
+                todayTemps[i].getElementsByTagName('h5')[0].innerText = `${(formattedData.main.temp - 2 + i)} °C`; // Placeholder temperature
+            }
+
+
+
+
+            //update sunrise and sunset
+            let sunrise = dateFormat(formattedData.sys.sunrise).split(",")[1];
+            let sunset = dateFormat(formattedData.sys.sunset).split(",")[1];
+            $('.sunrisediv h6')[1].innerText = sunrise;
+            $('.sunsetdiv h6')[1].innerText = sunset;
+
+
+            let lat = formattedData.coord.lat;
+            let lon = formattedData.coord.lon;
+            fetchAQIData(lat, lon);
+        }
+
+    </script>
+</body>
+
+</html>
